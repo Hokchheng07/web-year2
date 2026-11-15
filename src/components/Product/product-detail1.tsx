@@ -1,5 +1,4 @@
 "use client";
-// TODO(use) step 1: add `import { use } from "react";`
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CircleCheck, Star, StarHalf } from "lucide-react";
 import type { ControllerRenderProps } from "react-hook-form";
@@ -117,8 +116,10 @@ export interface ProductDetailResponse {
 }
 
 const ProductDetail = ({ product }: { product : Promise<ProductDetailResponse>}) => {
-  
-  const {title,description,thumbnail,price,rating } = use(product);
+  return <ProductDetailView {...use(product)} />;
+};
+
+const ProductDetailView = ({ title, description, thumbnail, price, rating }: ProductDetailResponse) => {
   return (
     <section className="py-12 lg:py-20">
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -367,4 +368,4 @@ const SizeOption = ({ id, label, stockInfo, value }: SizeOptionProps) => {
   );
 };
 
-export { ProductDetail };
+export { ProductDetail, ProductDetailView };

@@ -17,6 +17,7 @@ export default function ProductListComponentUSE (
         {
         Products.map((pro:Product)=>(
             <ProductCardComponent
+            key={pro.id}
             id={pro?.id}
             title={pro?.title}
             description={pro?.description}

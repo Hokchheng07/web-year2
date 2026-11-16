@@ -17,16 +17,15 @@ export default function ProductListComponent() {
   return (
     <section className="container grid grid-cols-1 sm: grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 p-7 mx-auto">
       {Product.map((pro: Product) => (
-        <Link
-        href={`/product/${pro.id}`}>
-          <ProductCardComponent
-            key={pro.id}
-            id={pro?.id}
-            title={pro?.title}
-            description={pro?.description}
-            thumbnail={pro?.thumbnail}
-            price={pro?.price}
-          />
+        <Link key={pro.id} href={`/products/${pro.id}?category=${encodeURIComponent(pro.category)}`} className="block h-full">
+        <ProductCardComponent
+          id={pro?.id}
+          title={pro?.title}
+          description={pro?.description}
+          thumbnail={pro?.thumbnail}
+          price={pro?.price}
+          category={pro?.category}
+        />
         </Link>
       ))}
     </section>

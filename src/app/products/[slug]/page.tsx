@@ -1,26 +1,50 @@
 import { ProductDetail, ProductDetailResponse } from '@/components/Product/product-detail1';
-import React, { Suspense } from 'react'
+import RecommendationCategory from '@/components/recommendation/RecommendationCategory';
+type ProductDetailPageProps = {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ category?: string | string[] }>;
+};
 
+export default async function ProductDetailPage({
+  params,
+  searchParams,
+}: ProductDetailPageProps) {
+  const [{ slug }, query] = await Promise.all([params, searchParams]);
+  let product: (ProductDetailResponse & { id: number; category: string }) | null = null;
 
-export default async function page(
-  {params} : {params : Promise<{slug:number}>}
-) {
-  const {slug} = await params;
-  
-  const productDetailList = () =>
-    fetch(`${process.env.DUMMY_API}/products/${slug}`)
-    .then(res => res.json())
-    .then(productres => productres)
-    .catch(err => err)
+  try {
+    const response = await fetch(`${process.env.DUMMY_API}/products/${slug}`, {
+      cache: "no-store",
+    });
+    if (response.ok) {
+      product = await response.json();
+    }
+  } catch (error) {
+    console.error("Unable to load product details:", error);
+  }
 
-  const product = productDetailList();
-  
+  const queryCategory = Array.isArray(query.category)
+    ? query.category[0]
+    : query.category;
+  // Use the URL category when present; fall back to the fetched product so
+  // recommendations still work when someone opens /products/:id directly.
+  const category = queryCategory || product?.category || "";
+
   return (
-    <Suspense fallback={<div>loading...</div>}>
-
-      <ProductDetail
-      product={product}/>
-
-    </Suspense>
-  )
+    <main>
+      {product ? (
+        <ProductDetail product={Promise.resolve(product)} />
+      ) : (
+        <p className="container mx-auto px-4 py-8" role="alert">
+          Product details could not be loaded. Please try again.
+        </p>
+      )}
+      {product && (
+        <RecommendationCategory
+          category={category}
+          currentProductId={product.id}
+        />
+      )}
+    </main>
+  );
 }

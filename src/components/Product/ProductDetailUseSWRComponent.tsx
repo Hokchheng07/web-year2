@@ -11,9 +11,10 @@ const fetcher = async (url: string): Promise<ProductDetailResponse> => {
 
 type ProductIdType = {
   proId: number;
+  num?: number;
 };
 
-export default function ProductDetailUseSWRComponent({ proId }: ProductIdType) {
+export default function ProductDetailUseSWRComponent({ proId, num = 2 }: ProductIdType) {
   const { data, error, isLoading } = useSWR(
     `/api/product/${proId}`,
     fetcher,
@@ -29,6 +30,7 @@ export default function ProductDetailUseSWRComponent({ proId }: ProductIdType) {
       thumbnail={data.thumbnail}
       price={data.price}
       rating={data.rating}
+      num={num}
     />
   );
 }

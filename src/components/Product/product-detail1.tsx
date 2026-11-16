@@ -36,7 +36,7 @@ interface Hinges {
 }
 
 interface ReviewsProps {
-  rate: number;
+  rate?: number;
 }
 
 interface PriceProps {
@@ -112,33 +112,37 @@ export interface ProductDetailResponse {
   price: number;
   thumbnail: string;
   description: string;
-  rating: number;
+  rating?: number;
 }
 
 const ProductDetail = ({ product }: { product : Promise<ProductDetailResponse>}) => {
   return <ProductDetailView {...use(product)} />;
 };
 
-const ProductDetailView = ({ title, description, thumbnail, price, rating }: ProductDetailResponse) => {
+const ProductDetailView = ({ title, description, thumbnail, price, rating, num = 2 }: ProductDetailResponse & { num?: number }) => {
   return (
-    <section className="py-12 lg:py-20">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
-          <div className="relative aspect-square overflow-hidden rounded-xl bg-muted">
-            <Image
-              src={thumbnail}
-              alt={title}
-              fill
-              priority
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-contain p-8"
-            />
+    <section className="py-4 sm:py-6">
+      <div className="mx-auto w-full max-w-7xl px-1 sm:px-2">
+        <div
+          className={`grid gap-7 lg:gap-10 ${num === 2 ? "grid-cols-1 lg:grid-cols-2" : "grid-cols-1"}`}
+        >
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted sm:aspect-square">
+            {thumbnail ? (
+              <Image
+                src={thumbnail}
+                alt={title || "Product image"}
+                fill
+                priority
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-contain p-7 sm:p-10"
+              />
+            ) : null}
           </div>
-          <div className="space-y-6">
+          <div className="flex flex-col justify-center space-y-6 py-1 sm:py-3">
             <div className="space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex-1">
-                  <h1 className="text-4xl font-bold tracking-tight lg:text-5xl">
+                  <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
                     {title}
                   </h1>
                   <div className="mt-3 flex flex-wrap items-center gap-4">
@@ -152,7 +156,7 @@ const ProductDetailView = ({ title, description, thumbnail, price, rating }: Pro
                 <Price regular={price} currency="USD" />
               </div>
 
-              <p className="text-muted-foreground">
+              <p className="max-w-prose leading-relaxed text-muted-foreground">
                 {description}
               </p>
             </div>
@@ -201,11 +205,13 @@ const ProductInfo = ({ info }: ProductInfoProps) => {
   );
 };
 
-const Reviews = ({ rate }: ReviewsProps) => {
+const Reviews = ({ rate = 0 }: ReviewsProps) => {
+  const validRate = typeof rate === "number" && !isNaN(rate) ? rate : 0;
+
   const renderStars = () => {
-    const fullStars = Math.floor(rate);
-    const hasHalfStar = rate % 1 >= 0.5;
-    const emptyStars = MAX_STARS - fullStars - (hasHalfStar ? 1 : 0);
+    const fullStars = Math.floor(validRate);
+    const hasHalfStar = validRate % 1 >= 0.5;
+    const emptyStars = Math.max(0, MAX_STARS - fullStars - (hasHalfStar ? 1 : 0));
 
     const stars = [];
 
@@ -243,7 +249,7 @@ const Reviews = ({ rate }: ReviewsProps) => {
     <div className="flex items-center gap-2">
       <div className="flex items-center gap-1">{renderStars()}</div>
       <p className="text-base leading-none font-medium whitespace-nowrap text-muted-foreground">
-        {rate.toFixed(1)}
+        {validRate.toFixed(1)}
       </p>
     </div>
   );

@@ -16,8 +16,7 @@ type ProductIdType = {
 
 export default function ProductDetailUseSWRComponent({ proId, num = 2 }: ProductIdType) {
   const { data, error, isLoading } = useSWR(
-    `/api/product/${proId}`,
-    fetcher,
+    `/api/product/${proId}`,fetcher
   );
 
   if (error) return <div>failed to load</div>;

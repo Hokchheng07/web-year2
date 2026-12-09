@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { NavbarComponent } from "@/components/layout/navbar/NavbarComponent";
 import localFont from "next/font/local";
+import { Suspense } from "react";
 
 const AgravePro = localFont({
   src: "../fonts/AgravePro-Regular.ttf",
@@ -30,7 +31,9 @@ export default function RootLayout({ children, modal }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${AgravePro.className} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <NavbarComponent />
+        <Suspense fallback={null}>
+          <NavbarComponent />
+        </Suspense>
         {children}
         {modal}
       </body>

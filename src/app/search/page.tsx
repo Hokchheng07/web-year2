@@ -1,8 +1,8 @@
 "use client"
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import React from 'react'
+import React, { Suspense } from 'react'
 
-export default function SearchPage() {
+function SearchContent() {
 
 const pathname = usePathname();
 
@@ -39,5 +39,13 @@ const searchParams = useSearchParams();
 
 
     </div>
+  );
+}
+
+export default function SearchPage() {
+  return (
+    <Suspense fallback={<div>loading...</div>}>
+      <SearchContent />
+    </Suspense>
   );
 }

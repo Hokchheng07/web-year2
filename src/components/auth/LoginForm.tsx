@@ -27,7 +27,7 @@ export default function LoginForm() {
 
     // logic handle login
 
-    const onhandleLoginForm = async (e:any) => {
+    const onhandleLoginForm = async (e: { email: string; password: string }) => {
         
         const response = await fetch('/api/auth/login',{
 

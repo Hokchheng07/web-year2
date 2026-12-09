@@ -1,8 +1,9 @@
+import { Suspense } from "react";
 import ProductDetailUseSWRComponent from "@/components/Product/ProductDetailUseSWRComponent";
 
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 
-export default async function ModalProduct({
+async function ModalProductContent({
   params,
 }: {
   params: Promise<{ id: number }>;
@@ -15,5 +16,17 @@ export default async function ModalProduct({
         <ProductDetailUseSWRComponent proId={id} num={2} />
       </DialogContent>
     </Dialog>
+  );
+}
+
+export default function ModalProduct({
+  params,
+}: {
+  params: Promise<{ id: number }>;
+}) {
+  return (
+    <Suspense fallback={null}>
+      <ModalProductContent params={params} />
+    </Suspense>
   );
 }

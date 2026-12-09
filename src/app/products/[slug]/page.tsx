@@ -1,11 +1,13 @@
 import { ProductDetail, ProductDetailResponse } from '@/components/Product/product-detail1';
 import RecommendationCategory from '@/components/recommendation/RecommendationCategory';
+import { Suspense } from 'react';
+
 type ProductDetailPageProps = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ category?: string | string[] }>;
 };
 
-export default async function ProductDetailPage({
+async function ProductDetailContent({
   params,
   searchParams,
 }: ProductDetailPageProps) {
@@ -46,5 +48,13 @@ export default async function ProductDetailPage({
         />
       )}
     </main>
+  );
+}
+
+export default function ProductDetailPage(props: ProductDetailPageProps) {
+  return (
+    <Suspense fallback={<div>loading...</div>}>
+      <ProductDetailContent {...props} />
+    </Suspense>
   );
 }

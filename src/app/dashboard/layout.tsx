@@ -20,14 +20,12 @@ export default function DashboardLayout({
   children,
   sidebar,
   product,
-  modal
 }: {
   team: React.ReactNode;
   user: React.ReactNode;
   children: React.ReactNode;
   sidebar: React.ReactNode;
   product: React.ReactNode;
-  modal: React.ReactNode;
 }) {
   return (
     <SidebarProvider>
@@ -57,7 +55,6 @@ export default function DashboardLayout({
             {team}
             {user}
             {product}
-            {modal}
           </div>
         </div>
       </SidebarInset>

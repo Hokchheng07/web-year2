@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { useForm } from "react-hook-form";
+import { useForm, type FieldValues } from "react-hook-form";
 import { redirect } from "next/navigation";
 const inputClass =
   "h-10 w-full rounded-lg border border-input bg-transparent px-3 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
@@ -38,7 +38,7 @@ export default function RegisterForm() {
     // logic handle register
 
 
-    const onhandleRegisterForm = async (e:any) => {
+    const onhandleRegisterForm = async (e: FieldValues) => {
         console.log('======= Output from input Form : ', e)
         
         const response = await fetch('/api/auth/Register',{
